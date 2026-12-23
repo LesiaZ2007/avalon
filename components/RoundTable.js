@@ -209,8 +209,11 @@ export default function RoundTable({
               {name}
               {id === you && <span className="seat-you"> (you)</span>}
             </span>
-            {s.tag ? (
-              <span className={`seat-tag tag-${s.tagKind || 'plain'}${COMMON_TAGS.has(s.tag) ? ' is-common' : ''}`}>{s.tag}</span>
+            {s.tag || s.named ? (
+              <span className={`seat-tag tag-${s.tagKind || 'plain'}${COMMON_TAGS.has(s.tag) ? ' is-common' : ''}${s.named ? ' is-named' : ''}`}>
+                {s.tag && <span className="seat-tag-role">{s.named ? `${s.tag}, ` : s.tag}</span>}
+                {s.named && 'named'}
+              </span>
             ) : (
               s.away && <span className="seat-tag tag-plain">away</span>
             )}

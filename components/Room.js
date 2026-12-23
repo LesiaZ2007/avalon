@@ -363,7 +363,7 @@ function GameTable({ view, nameOf, avatarOf, rules, picked, setPicked, notes, on
       s.tag = myChecks[id] ? 'Lady: evil' : 'Lady: good';
       s.tagKind = myChecks[id] ? 'evil' : 'good';
     }
-    if (g.assassinTarget === id) s.tag = `${s.tag ? `${s.tag}, ` : ''}named`;
+    if (g.assassinTarget === id) s.named = true;
     return s;
   };
 
