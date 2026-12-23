@@ -320,3 +320,71 @@
   line-height: 1.15;
   white-space: normal;
 }
+
+/* ---------- The end of a game ----------
+   The winner's half of a woven hanging: Arthur on blue, Mordred on red. It unrolls over the
+   table once, then hangs above the result. */
+[data-theme^='winchester'] {
+  --w-hanging: url('/winchester/arthur.webp');
+}
+[data-theme^='winchester'] .is-evil {
+  --w-hanging: url('/winchester/mordred.webp');
+}
+[data-theme^='winchester'] .is-good {
+  --w-hanging: url('/winchester/arthur.webp');
+}
+[data-theme^='winchester'] .winner[class*='is-'] .winner-art {
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 960 / 520;
+  border: 3px solid var(--w-gilt);
+  outline: 1px solid var(--w-shadow);
+  border-radius: 0;
+  background: var(--w-hanging) center 20% / cover;
+  box-shadow: var(--p-shadow);
+}
+[data-theme^='winchester'] .winner-art > *,
+[data-theme^='winchester'] .fx-art > * {
+  display: none;
+}
+[data-theme^='winchester'] .fx-ring,
+[data-theme^='winchester'] .fx-slash {
+  display: none;
+}
+[data-theme^='winchester'] .fx-title {
+  top: 50%;
+  translate: 0 -50%;
+  gap: 0;
+}
+[data-theme^='winchester'] .fx-art {
+  width: min(92vw, 88vh);
+  height: auto;
+  aspect-ratio: 960 / 762;
+  border-radius: 0;
+  border: solid var(--w-gilt);
+  border-width: 6px 3px;
+  background: var(--w-hanging) center / cover;
+  box-shadow: 0 18px 40px -12px var(--w-shadow);
+  animation: w-unroll 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s backwards;
+}
+[data-theme^='winchester'] .fx-title p {
+  position: relative;
+  margin-top: -0.5em;
+  padding: 0.16em 0.6em 0.22em;
+  border: 3px solid var(--w-gilt);
+  background: var(--w-top);
+  color: var(--w-cream);
+  font-size: clamp(32px, 8.5vw, 88px);
+  text-shadow: none;
+}
+[data-theme^='winchester'] .fx.is-evil .fx-title p {
+  background: #5c2a31;
+}
+@keyframes w-unroll {
+  from {
+    clip-path: inset(0 -10% 100%);
+  }
+  to {
+    clip-path: inset(0 -10% -10%);
+  }
+}
