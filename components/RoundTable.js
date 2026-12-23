@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ApproveMark, Check, Crown, LadyDrop, RejectMark, ShieldMark } from './art';
 import Avatar from './Avatar';
 import { ReactionIcon } from './reactionIcons';
+import TablePaint from './TablePaint';
+
+/** Roles with no name of their own: the ring round the seat already says as much. */
+const COMMON_TAGS = new Set(['Loyal Servant', 'Minion', 'Evil']);
 
 /**
  * Move one seat to slot `to` around the circle, shifting only the seats along the shorter way
@@ -118,6 +122,7 @@ export default function RoundTable({
 
   return (
     <div ref={wrapRef} className={`table-wrap ${onArrange ? 'is-arranging' : ''}`} data-count={n} style={sizing}>
+      <TablePaint seats={seats} info={info} />
       <div className="table-top">
         <div className="table-center">{center}</div>
       </div>
@@ -157,7 +162,7 @@ export default function RoundTable({
             ]
               .filter(Boolean)
               .join(' ')}
-            style={{ left: `${dragging ? held.x : x}%`, top: `${dragging ? held.y : y}%`, '--i': i }}
+            style={{ left: `${dragging ? held.x : x}%`, top: `${dragging ? held.y : y}%`, '--i': i, '--sx': Math.sin(angle).toFixed(4), '--sy': (-Math.cos(angle)).toFixed(4) }}
             onClick={arranging ? undefined : pickable ? () => onPick(id) : clickable ? () => onInspect(id) : undefined}
             {...(arranging ? arrangeHandlers(id) : {})}
             aria-pressed={pickable ? !!s.picked : arranging ? lifted === id : undefined}
@@ -205,7 +210,7 @@ export default function RoundTable({
               {id === you && <span className="seat-you"> (you)</span>}
             </span>
             {s.tag ? (
-              <span className={`seat-tag tag-${s.tagKind || 'plain'}`}>{s.tag}</span>
+              <span className={`seat-tag tag-${s.tagKind || 'plain'}${COMMON_TAGS.has(s.tag) ? ' is-common' : ''}`}>{s.tag}</span>
             ) : (
               s.away && <span className="seat-tag tag-plain">away</span>
             )}
