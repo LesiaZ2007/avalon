@@ -4,6 +4,7 @@ import Parallax from '@/components/Parallax';
 import { DEFAULT_THEME, PRINTED_THEMES, THEMES } from '@/lib/rules';
 import './globals.css';
 import './themes.css';
+import './winchester.css';
 
 const display = Uncial_Antiqua({ weight: '400', subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const heading = Alegreya_SC({ weight: ['500', '700'], subsets: ['latin'], variable: '--font-heading', display: 'swap' });

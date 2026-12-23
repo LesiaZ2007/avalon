@@ -1,0 +1,418 @@
+/* The Round Table looks (data-theme "winchester" and "winchester-dark"), after the painted oak
+   table in Winchester's Great Hall. They sit on top of the printed skin in themes.css: the same
+   layout, with its colours redefined, and the table itself painted as a wedge for every seat.
+   Night never reads this file's rules, except the one that hides the paint. */
+.table-paint {
+  display: none;
+}
+
+/* ---------- Palettes ---------- */
+[data-theme^='winchester'] {
+  --p-card: #d9dfcf;
+  --p-card-2: #c8d1be;
+  --p-page: #bfc9b7;
+  --p-ink: #182f29;
+  --p-ink-2: #43574d;
+  --p-rule: #869a8b;
+  --p-azure-deep: #25435f;
+  --p-azure: #355a7a;
+  --p-azure-pale: #bfcfd8;
+  --p-gules-deep: #5c2a31;
+  --p-gules: #803e44;
+  --p-gules-pale: #dbc0ba;
+  --p-vert-deep: #14352b;
+  --p-vert: #245444;
+  --p-vert-hi: #2f6754;
+  --p-vert-pale: #b9cfbd;
+  --p-or: #a88547;
+  --p-ballot: #e3e8da;
+  --p-field: #e3e8da;
+  --p-row-hover: #bac5b0;
+  /* Only here */
+  --w-top: #1c3b30;
+  --w-cream: #f1ead2;
+  --w-gilt: #d9bd84;
+  --w-wedge-a: #214d40;
+  --w-wedge-b: #d8d8bf;
+  --w-wedge-c: #35595c;
+  --w-hub: #dfe2cd;
+  --w-shadow: #24382f;
+  --font-plaque-stack: var(--font-heading), 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-blackletter-stack: var(--font-heading), 'Palatino Linotype', Georgia, serif;
+  --p-shadow: 0 2px 0 color-mix(in srgb, var(--w-shadow) 25%, transparent), 0 14px 24px -16px var(--w-shadow);
+}
+[data-theme='winchester-dark'] {
+  --p-card: #223a34;
+  --p-card-2: #2c4841;
+  --p-page: #172925;
+  --p-ink: #ecebd9;
+  --p-ink-2: #b2c0b1;
+  --p-rule: #5c776b;
+  --p-azure-deep: #b4cee0;
+  --p-azure: #86aac7;
+  --p-azure-pale: #29445a;
+  --p-gules-deep: #ebbdb6;
+  --p-gules: #cf8b88;
+  --p-gules-pale: #55333a;
+  --p-vert-deep: #a3c9b2;
+  --p-vert: #7fb096;
+  --p-vert-hi: #93c0a7;
+  --p-vert-pale: #2f5346;
+  --p-or: #cfae70;
+  --p-ballot: #2c4841;
+  --p-field: #1b302b;
+  --p-row-hover: #35564d;
+  --w-top: #10201d;
+  --w-wedge-a: #1b4438;
+  --w-wedge-b: #b9b79f;
+  --w-wedge-c: #29494d;
+  --w-hub: #213a33;
+  --w-shadow: #08110f;
+  --w-gilt: #c3a76f;
+  color-scheme: dark;
+}
+
+/* ---------- Ground and type ---------- */
+[data-theme^='winchester'] .print-near {
+  display: none;
+}
+[data-theme^='winchester'] .print-far {
+  opacity: 0.09;
+}
+[data-theme^='winchester'] :is(.hand-title, .overlay-card h2, .panel-title, .sheet-head h2, .gate-title, .tut-title, .panel h2, .tv-headline, .role-name, .center-title, .btn, .chip, .seat-name, .note-btn, .pill) {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+[data-theme^='winchester'] :is(.eyebrow, .code-chip-label, .center-kicker, .role-team, .field label, .pills-label) {
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+/* ---------- Top bar: a painted green rail ---------- */
+[data-theme^='winchester'] .topbar {
+  background: var(--w-top);
+  box-shadow: 0 0 0 100vmax var(--w-top);
+  clip-path: inset(-100vmax -100vmax -9px);
+}
+[data-theme^='winchester'] .topbar::after {
+  content: '';
+  position: absolute;
+  inset: auto -100vmax -9px;
+  height: 2px;
+  background: var(--w-gilt);
+}
+[data-theme^='winchester'] .topbar-mark {
+  color: var(--w-cream);
+}
+
+/* ---------- Boards: a plain double rule in place of the stamp edge ---------- */
+[data-theme^='winchester'] :is(.hand, .overlay-card) {
+  border-color: var(--p-ink);
+  box-shadow: inset 0 0 0 3px var(--p-card), inset 0 0 0 4px var(--p-rule), var(--p-shadow);
+  outline: 0;
+  -webkit-mask: none;
+  mask: none;
+}
+[data-theme^='winchester'] :is(.gate, .drawer, .sheet, .panel, .tut-card, .tv-join) {
+  outline-color: var(--p-rule);
+}
+[data-theme='winchester-dark'] :is(.overlay, .drawer-scrim) {
+  background: rgba(8, 17, 15, 0.72);
+}
+[data-theme='winchester-dark'] :is(.btn-primary, .btn-primary:hover:not(:disabled)) {
+  --p-vert: #35695a;
+  --p-vert-hi: #3f7867;
+  --p-vert-deep: #9dc2ad;
+  --p-card: #f1ead2;
+}
+[data-theme='winchester-dark'] :is(.btn-evil, .btn-evil:hover:not(:disabled)) {
+  --p-gules: #7f4248;
+  --p-gules-deep: #d8a5a0;
+  --p-card: #f1ead2;
+}
+/* The reject ballot and the card back are painted dark in both looks. */
+[data-theme='winchester-dark'] :is(.vote-token.is-reject .token-face, .card-back, .reaction-bar) {
+  --p-ink: #0f1f1b;
+  --p-card: #ecebd9;
+}
+[data-theme='winchester-dark'] .print-layer {
+  background-color: #7f9a8c;
+}
+
+/* ---------- The painted table ---------- */
+[data-theme^='winchester'] .table-paint {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0.9cqw 0 #2c1e16, 0 1.6cqw 3.4cqw var(--w-shadow);
+}
+[data-theme^='winchester'] .table-paint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/winchester/oak.webp) center / 100% 100%;
+}
+[data-theme^='winchester'] .table-paint svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The planks show through the paint. */
+[data-theme^='winchester'] .table-paint::after {
+  content: '';
+  position: absolute;
+  inset: 4.4%;
+  border-radius: 50%;
+  background: url(/winchester/oak.webp) center / 109.6% 109.6%;
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: soft-light;
+  opacity: 0.62;
+  pointer-events: none;
+}
+[data-theme='winchester-dark'] .table-paint::before {
+  filter: brightness(0.62) saturate(0.85);
+}
+.paint-ground {
+  fill: var(--w-wedge-a);
+  fill-opacity: 0.8;
+}
+.wedge-fill {
+  stroke: #2b2018;
+  stroke-width: 0.45;
+  fill-opacity: 0.9;
+  transition: fill 0.3s;
+}
+.wedge-line {
+  fill: none;
+  stroke: var(--w-cream);
+  stroke-opacity: 0.42;
+  stroke-width: 0.22;
+}
+.wedge-a .wedge-fill {
+  fill: var(--w-wedge-a);
+}
+.wedge-b .wedge-fill {
+  fill: var(--w-wedge-b);
+}
+.wedge-b .wedge-line {
+  stroke: #2b2a20;
+}
+.wedge-c .wedge-fill {
+  fill: var(--w-wedge-c);
+}
+.wedge.is-on .wedge-line {
+  stroke: #f0cd8a;
+  stroke-opacity: 1;
+  stroke-width: 1.15;
+}
+.wedge.is-muted {
+  opacity: 0.6;
+}
+.paint-hub {
+  fill: var(--w-hub);
+  fill-opacity: 0.95;
+  stroke: #2b2018;
+  stroke-width: 0.6;
+}
+.paint-ring {
+  fill: none;
+  stroke: #a88547;
+  stroke-width: 0.5;
+}
+.paint-ring.is-fine {
+  stroke-width: 0.18;
+}
+.paint-rose {
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: url(/winchester/rose.webp) center / 100% 100%;
+  opacity: 0.24;
+}
+
+/* The board in the middle is now the table's own painted hub. */
+[data-theme^='winchester'] .table-top {
+  inset: 21.4%;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+[data-theme^='winchester'] .table-top::before {
+  display: none;
+}
+[data-theme^='winchester'] .table-center {
+  width: 88%;
+}
+
+/* Each seat sits in its own wedge. */
+[data-theme^='winchester'] .seat-node:not(.is-dragging) {
+  left: calc(50% + var(--sx) * 37%) !important;
+  top: calc(50% + var(--sy) * 37%) !important;
+}
+[data-theme^='winchester'] .avatar {
+  --p-card: #f6f0da;
+  --p-ink: #1b1712;
+  border-color: #1b1712;
+}
+[data-theme^='winchester'] .seat-node.is-you .avatar {
+  box-shadow: 0 0 0 2px #f6f0da;
+}
+[data-theme^='winchester'] .badge-leader {
+  color: #e2bd72;
+}
+/* Names are painted straight onto the wood: light on the dark wedges, dark on the pale ones. */
+[data-theme^='winchester'] .seat-name {
+  padding-inline: 0;
+  background: none;
+  box-shadow: none;
+  color: #1c2a24;
+  text-shadow: 0 0 3px #d8d8bf;
+}
+[data-theme^='winchester'] .seat-node:nth-child(odd) .seat-name {
+  color: #f6f0da;
+  text-shadow: 0 1px 2px #14241f;
+}
+/* Your own name is underlined, which leaves room for all of it on a small phone. */
+[data-theme^='winchester'] .seat-you {
+  display: none;
+}
+[data-theme^='winchester'] .is-you .seat-name {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+[data-theme^='winchester'] .medal {
+  width: max(30px, 8.4cqw);
+}
+[data-theme^='winchester'] .quest-row {
+  gap: max(3px, 1.1cqw);
+}
+[data-theme^='winchester'] .btn {
+  font-family: var(--font-body-stack);
+}
+[data-theme^='winchester'] .topbar {
+  margin-bottom: 20px;
+}
+
+/* Eleven or more round the table: a slimmer face for the names, and tags across the foot of the
+   shield. Servants and minions go untagged, since the ring already shows their side. */
+[data-theme^='winchester'] .table-wrap:is([data-count='11'], [data-count='12'], [data-count='13'], [data-count='14'], [data-count='15']) {
+  & .seat-name {
+    font-family: var(--font-body-stack);
+    font-size: max(12px, 1.9cqw);
+    letter-spacing: -0.02em;
+  }
+  & .seat-tag {
+    position: absolute;
+    top: max(20px, 5.4cqw);
+    z-index: 2;
+    letter-spacing: 0;
+  }
+  & .seat-tag.is-common:not(.is-named) {
+    display: none;
+  }
+}
+/* The seat the Assassin named: a servant's tag is only "named", so it stays inside the wedge. */
+[data-theme^='winchester'] .seat-tag.is-common.is-named .seat-tag-role {
+  display: none;
+}
+/* Thirteen or more on a phone: smaller shields, so each name clears the next seat's shield. */
+@media (max-width: 480px) {
+  [data-theme^='winchester'] .table-wrap:is([data-count='13'], [data-count='14'], [data-count='15']) {
+    --avatar-min: 27px !important;
+    --avatar-w: 7.6cqw !important;
+    & .seat-node {
+      gap: 0;
+    }
+    & .seat-name {
+      font-size: 11.5px;
+      line-height: 1.1;
+    }
+    & .seat-tag {
+      top: 17px;
+    }
+    /* The gilt wedge already marks the team. */
+    & .badge-team {
+      display: none;
+    }
+    & .badge-icon {
+      scale: 0.78;
+    }
+  }
+}
+/* A long tag wraps rather than running past the edge of a phone. */
+[data-theme^='winchester'] .seat-tag {
+  max-width: 26cqw;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+/* ---------- The end of a game ----------
+   The winner's half of a woven hanging: Arthur on blue, Mordred on red. It unrolls over the
+   table once, then hangs above the result. */
+[data-theme^='winchester'] {
+  --w-hanging: url('/winchester/arthur.webp');
+}
+[data-theme^='winchester'] .is-evil {
+  --w-hanging: url('/winchester/mordred.webp');
+}
+[data-theme^='winchester'] .is-good {
+  --w-hanging: url('/winchester/arthur.webp');
+}
+[data-theme^='winchester'] .winner[class*='is-'] .winner-art {
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 960 / 520;
+  border: 3px solid var(--w-gilt);
+  outline: 1px solid var(--w-shadow);
+  border-radius: 0;
+  background: var(--w-hanging) center 20% / cover;
+  box-shadow: var(--p-shadow);
+}
+[data-theme^='winchester'] .winner-art > *,
+[data-theme^='winchester'] .fx-art > * {
+  display: none;
+}
+[data-theme^='winchester'] .fx-ring,
+[data-theme^='winchester'] .fx-slash {
+  display: none;
+}
+[data-theme^='winchester'] .fx-title {
+  top: 50%;
+  translate: 0 -50%;
+  gap: 0;
+}
+[data-theme^='winchester'] .fx-art {
+  width: min(92vw, 88vh);
+  height: auto;
+  aspect-ratio: 960 / 762;
+  border-radius: 0;
+  border: solid var(--w-gilt);
+  border-width: 6px 3px;
+  background: var(--w-hanging) center / cover;
+  box-shadow: 0 18px 40px -12px var(--w-shadow);
+  animation: w-unroll 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s backwards;
+}
+[data-theme^='winchester'] .fx-title p {
+  position: relative;
+  margin-top: -0.5em;
+  padding: 0.16em 0.6em 0.22em;
+  border: 3px solid var(--w-gilt);
+  background: var(--w-top);
+  color: var(--w-cream);
+  font-size: clamp(32px, 8.5vw, 88px);
+  text-shadow: none;
+}
+[data-theme^='winchester'] .fx.is-evil .fx-title p {
+  background: #5c2a31;
+}
+@keyframes w-unroll {
+  from {
+    clip-path: inset(0 -10% 100%);
+  }
+  to {
+    clip-path: inset(0 -10% -10%);
+  }
+}
